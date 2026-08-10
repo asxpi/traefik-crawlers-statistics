@@ -1,7 +1,8 @@
 [Unit]
-Description=Weekly Forgejo crawler report mail
+Description=Weekly crawler report mail
 After=docker.service
 
 [Service]
 Type=oneshot
+EnvironmentFile=/etc/crawler-alert.env
 ExecStart=/usr/local/bin/crawler-alert.py --weekly

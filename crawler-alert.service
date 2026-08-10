@@ -1,7 +1,8 @@
 [Unit]
-Description=Mail alert when Forgejo exceeds 100k requests/day
+Description=Daily crawler threshold alert
 After=docker.service
 
 [Service]
 Type=oneshot
+EnvironmentFile=/etc/crawler-alert.env
 ExecStart=/usr/local/bin/crawler-alert.py
