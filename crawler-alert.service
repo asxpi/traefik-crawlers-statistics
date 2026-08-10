@@ -1,0 +1,7 @@
+[Unit]
+Description=Mail alert when Forgejo exceeds 100k requests/day
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/crawler-alert.py
